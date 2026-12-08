@@ -142,7 +142,7 @@ The poster panels ([`FCat_figures.py`](09_figures/FCat_figures.py)), the chromos
 
 ## Data
 
-The Thai HiFi reads are long and uniform. The ONT reads are mostly short, with a long tail (Table 1). The HiFi read N50 is about 1.7× the ONT N50, and HiFi accuracy is much higher (Q30 for 95% of bases versus ~65–68%). All three genomes sit in a tight 9–11× depth band, so comparisons are on even footing for depth, though not for platform.
+The following table shows summary data from the raw QC of the reads. This was calculated using the nanoplot package which works with both ONT and PacBio HiFi reads. As per the calculations, Thai sample's HiFi reads are long and uniform. The ONT reads are mostly short, with a long tail (Table 1). The HiFi read N50 is about 1.7× the ONT N50, and HiFi accuracy is much higher (Q30 for 95% of bases versus ~65–68%). All three genomes sit in a tight 9–11× depth band, so comparisons are on even footing for depth, though not for platform.
 
 **Table 1.** Read statistics for the data analysed ([`read_length_stats.tsv`](results/tables/read_length_stats.tsv)).
 
@@ -293,16 +293,6 @@ fishing-cat-wild-genomes/
 Large data (FASTQ, BAM, VCF, SyRI outputs) live on HiPerGator and are not part of this repository.
 # References
 
-1. Benson G. 1999. Tandem repeats finder: a program to analyze DNA sequences. *Nucleic Acids Research* 27:573–580.
-2. Bredemeyer KR, et al. 2021. Ultracontinuous single haplotype genome assemblies for the domestic cat (*Felis catus*) and Asian leopard cat (*Prionailurus bengalensis*). *Journal of Heredity* 112:165–173.
-3. Carroll RA, et al. 2024. A chromosome-scale fishing cat reference genome for the evaluation of potential germline risk variants. *Scientific Reports* 14:8073.
-4. Danecek P, et al. 2021. Twelve years of SAMtools and BCFtools. *GigaScience* 10:giab008.
-5. De Coster W, et al. 2018. NanoPack: visualizing and processing long-read sequencing data. *Bioinformatics* 34:2666–2669.
-6. Goel M, Sun H, Jiao W-B, Schneeberger K. 2019. SyRI: finding genomic rearrangements and local sequence differences from whole-genome assemblies. *Genome Biology* 20:277.
-7. Goel M, Schneeberger K. 2022. plotsr: visualizing structural similarities and rearrangements between multiple genomes. *Bioinformatics* 38:2922–2926.
-8. Gordon SP, et al. 2020. Gradual polyploid genome evolution revealed by pan-genomic analysis of *Brachypodium hybridum* and its diploid progenitors. *Nature Communications* 11:3670.
-9. Kirkpatrick M, Barton N. 2006. Chromosome inversions, local adaptation and speciation. *Genetics* 173:419–434.
-10. Li H. 2018. Minimap2: pairwise alignment for nucleotide sequences. *Bioinformatics* 34:3094–3100.
 1.	Chakraborty, Samrat, et al. "Cat out of the bag: Coastal and Gangetic plains outside protected areas require focus for fishing cat conservation in southern West Bengal, India." Journal for Nature Conservation 82 (2024);
 2.	Mukherjee, S., et al. "Prionailurus viverrinus. The IUCN red list of threatened species 2016."
 3.	Wilson, Don E. "Mammal species of the world: a taxonomic and geographic reference." (2009).
