@@ -50,7 +50,7 @@ samtools fastq -F 0x900 -@ 4 WBFC01_NRun.rg.bam | seqkit stats -a -T
 
 `-F 0x900` keeps one record per read (primary and unmapped), so split reads are not counted twice. Some ONT FASTQ records had mismatched sequence and quality lengths; BBMap `repair.sh` fixed them before alignment. NanoPlot was used for ONT read QC after LongQC proved unreliable across module versions.
 
-## 3. Alignment — [`02_alignment/`](02_alignment)
+## 3. Alignment — [`02_alignment/`](02_alignment) 
 
 HiFi reads were aligned with pbmm2 (CCS preset). ONT reads were aligned with minimap2 (`-ax map-ont -L -Y`): `-L` stores very long CIGARs in a tag, and `-Y` soft-clips supplementary alignments so split reads keep their full sequence. That matters later, because split reads are the evidence for inversions. Read groups (`SM:` tags) were added to every BAM (`*.rg.bam`) so every downstream tool sees the sample names; samples left as `UnnamedSample` had earlier needed re-headering.
 
@@ -61,8 +61,7 @@ minimap2 -ax map-ont -L -Y -t 8 -R "@RG\tID:WBFC01\tSM:WBFC01" Anna.fna WBFC01_N
 
 Duplicate marking was skipped: long-read libraries are not PCR-amplified.
 
-## 4. Alignment QC, sex and callable regions — [`03_alignment_qc/`](03_alignment_qc)
-
+[`03_alignment_qc/`](03_alignment_qc) 
 Qualimap reported mapping quality and depth. `samtools coverage` gave per-chromosome depth and breadth, and sex: a male (one X) shows X depth about half the autosomal depth. Callable regions were defined per animal with mosdepth (5–25× at MAPQ ≥ 20), and the **intersection of all three animals** became the mask for every per-sample statistic, so depth differences between animals cannot drive a comparison.
 
 ```bash
@@ -72,7 +71,7 @@ mosdepth -t 4 --no-per-base --mapq 20 --quantize 0:5:25: WBFC01 WBFC01_NRun.rg.b
 
 The X chromosome (NC_062579.1) was excluded from comparative statistics because two of the three cats are male and cannot be heterozygous on X.
 
-## 5. Small variants — [`04_small_variants/`](04_small_variants)
+## 4. Variant callings — [`04_small_variants/`](04_small_variants)
 
 **Why DeepVariant rather than GATK.** GATK HaplotypeCaller was tried first. Its error model was built for Illumina reads, where mismatches dominate and indels are rare. ONT errors are the opposite, mostly indels in homopolymers, and on WBFC02 HaplotypeCaller crashed repeatedly at a site with more than 49 candidate alleles (NC_062566.1, ~132 Mb). DeepVariant has models trained for each platform (`ONT_R104`, `PACBIO`), and its genotype qualities are better calibrated on long reads.
 
@@ -86,7 +85,7 @@ glnexus_cli --config DeepVariant_unfiltered --threads 4 --mem-gbytes 48 *.g.vcf.
 
 Heterozygosity was computed as heterozygous SNPs per kb inside the shared callable mask, on autosomes only. Runs of homozygosity were assessed with heterozygosity in 1 Mb windows rather than `bcftools roh`: on a sparse, variant-only call set, `bcftools roh` gave wildly different answers depending on its allele-frequency prior.
 
-## 6. Structural variants — [`05_structural_variants/`](05_structural_variants)
+## 5. Structural variants — [`05_structural_variants/`](05_structural_variants)
 
 SVs were called with **Sniffles2 2.0.6** (Smolka et al. 2024): per-sample candidate files (`.snf`), then one multi-sample merge. The per-sample step is deliberately permissive. Weak evidence in one animal can be confirmed by another at the merge, which is what makes ~10× usable. A Tandem Repeats Finder annotation of Anna (707,927 intervals, 53 Mb) was passed with `--tandem-repeats`, so one SV inside a repeat is not split into several calls.
 
@@ -100,11 +99,11 @@ sniffles --input FCat_HiFi.snf WBFC01.snf WBFC02.snf --vcf FCat_SV_multi.vcf.gz
 - **Segregating sites.** If an Indian cat's ONT indel calls were accurate, its heterozygous indels in each size class would scale with its heterozygous SNPs: expected = Thai (HiFi) het indels × (Indian het SNPs ÷ Thai het SNPs). The observed count's departure from that expectation is the ONT error. For 1 bp indels on Anna, for example: expected 66,797 for WBFC01, observed 75,557 (+13%).
 - **Fixed differences.** At strictly homozygous sites, the ratio of India-shared (011) to Thai-only (100) SNPs reflects population history. Indels share that history, so their ratio should match; an excess means the same ONT error repeated in both Indian cats.
 
-## 7. Reference-bias control: the Asian leopard cat — [`06_reference_bias_leopard_cat/`](06_reference_bias_leopard_cat)
+## 6. Using the Asian leopard cat to control for any bias in the callings — [`06_reference_bias_leopard_cat/`](06_reference_bias_leopard_cat)
 
 All three cats were remapped to the leopard cat and the small-variant and SV calling repeated (DeepVariant/GLnexus in per-chromosome chunks; Sniffles2 2.0.6 as on Anna). The leopard cat is an outgroup roughly equidistant from all three wild cats, so **any result that holds on both references is not an artefact of Anna's ancestry**. The leopard cat also gives the direction of change: an arrangement shared by the outgroup is ancestral, and the other is derived.
 
-## 8. Chromosomal inversions from reads — [`07_inversions/`](07_inversions)
+## 7. Chromosomal inversions from reads — [`07_inversions/`](07_inversions)
 
 Inversions are poorly called by any single tool at ~10×, so three independent lines of evidence were combined:
 
@@ -116,7 +115,7 @@ For Mb-scale candidates no read spans the whole inversion, so **linking reads** 
 
 **Polarisation** ([`polarise_with_leopardcat.sh`](07_inversions/polarise_with_leopardcat.sh)) mapped four pieces of Anna's sequence for each candidate (left flank, first and last 3 kb inside, right flank) to the leopard cat. If the inside pieces keep the flanks' orientation, Anna has the ancestral arrangement and the Indian form is derived. For B1, SNP heterozygosity inside versus outside the inversion was also compared: recombination is suppressed in heterozygous carriers, so an old inversion builds up a heterozygosity step at its edges and a young one does not (Kirkpatrick & Barton 2006).
 
-## 9. Whole-genome synteny — [`08_synteny/`](08_synteny)
+## 8. Whole-genome synteny — [`08_synteny/`](08_synteny)
 
 To compare the assemblies chromosome by chromosome, in the style of Fig. 2 of Gordon et al. (2020):
 
@@ -133,7 +132,7 @@ syri -c Leopard_cat_vs_Fishing_cat.sam -r Leopard_cat.fa -q Fishing_cat.oriented
 
 **Why SAM.** A BAM record can hold at most 65,535 CIGAR operations, and one whole-chromosome alignment between two species exceeded that (67,769 operations on A1). SyRI 1.5.4 cannot read PAF.
 
-## 10. Figures — [`09_figures/`](09_figures)
+## 9. Figures — [`09_figures/`](09_figures)
 
 The poster panels ([`FCat_figures.py`](09_figures/FCat_figures.py)), the chromosome-wide SV map, the wild-cat genome-wide Circos ([`wildcat_circos.py`](09_figures/wildcat_circos.py)), and the D1 synteny figure ([`plot_d1_synteny.py`](07_inversions/plot_d1_synteny.py)).
 
