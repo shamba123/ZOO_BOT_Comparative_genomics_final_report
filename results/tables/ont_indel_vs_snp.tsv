@@ -1,0 +1,8 @@
+sites	reference	indel_1bp	indel_2-5bp	indel_6-20bp	indel_gt20bp
+segregating	Anna	+12%	-1%	-6%	-38%
+segregating	leopard_cat	+24%	+1%	-15%	-37%
+homozygous	Anna	+29%	+14%	-9%	-51%
+homozygous	leopard_cat	+69%	+23%	-10%	-60%
+# segregating: Indian het indels vs Thai het indels scaled by the het-SNP ratio (mean of WBFC01, WBFC02)
+# homozygous: indel 011/100 ratio vs SNP 011/100 ratio (SNP ratio 1.42 on Anna, 0.91 on leopard cat)
+# 0 = indels follow the SNPs, + = extra ONT calls, - = missed calls

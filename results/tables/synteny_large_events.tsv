@@ -1,0 +1,7 @@
+event	leopard_cat_vs_Anna	Anna_vs_house_cat	reading
+D1 internal inversion	INV leopard cat 105.63-111.65 Mb = Anna 105.23-111.16 Mb (6.0 Mb)	INV Anna 105.32-111.16 Mb = house cat 112.25-118.09 Mb (5.85 Mb)	both outgroups agree; Anna's arrangement derived
+D4 chromosome end	INVTR leopard cat 87.8-94.6 Mb = Anna 0-6.66 Mb (flipped copy)	4 INVTR pieces Anna 0-6.66 Mb = house cat 90.6-101.2 Mb	Anna odd one; telomere-like sequence at Anna junction; possible scaffolding error
+E2 chromosome end	INVTR leopard cat 0.16-5.08 Mb = Anna 52.95-57.83 Mb	TRANS Anna 52.96-57.90 Mb = house cat 5.16-10.11 Mb	Anna places segment at the other end; outgroups differ only in orientation
+D3	INV 0.72 Mb (Anna 34.48-35.19 Mb)	-	small assembly difference
+A1	INV 0.11 Mb	INV 0.73 Mb (Anna 86.02-86.75 Mb)	small assembly difference
+X	several INV 0.14-0.50 Mb	INV 0.14-0.25 Mb	repeat-rich

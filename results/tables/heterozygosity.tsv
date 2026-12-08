@@ -1,0 +1,5 @@
+sample	het_SNPs_per_kb_Anna	het_SNPs_per_kb_leopard_cat	ratio_to_Thai_Anna	ratio_to_Thai_leopard_cat
+FCat_HiFi	0.836	0.864	1.00	1.00
+WBFC01	0.682	0.699	0.82	0.81
+WBFC02	0.691	0.704	0.83	0.81
+# autosomes only, inside the shared callable mask (1.864 Gb, 75.8% of the genome on Anna)

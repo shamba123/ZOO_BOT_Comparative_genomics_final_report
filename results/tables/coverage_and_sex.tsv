@@ -1,0 +1,4 @@
+sample	autosomal_mean_depth	breadth_per_chromosome	X_depth	X_to_autosome	inferred_sex	mito_depth	qualimap_mean_depth
+FCat_HiFi	9.7	98-99.8%	5.39	0.55	male	0 (no reads)	9.76
+WBFC01	8.9	98-99.8%	4.54	0.51	male	182.5	8.82
+WBFC02	10.2	98-99.8%	10.21	1.00	female	330.6	10.42

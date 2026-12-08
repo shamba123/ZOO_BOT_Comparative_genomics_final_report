@@ -1,0 +1,7 @@
+# genome	chromosome (accession or name)	start	end	label
+# Anna coordinates (NC_ accessions) of the regions found in our wild cats; edit freely.
+Fishing_cat	NC_062570.1	105250001	111150000	D1 5.9 Mb (Anna vs leopard cat)
+Fishing_cat	NC_062564.1	154036653	162179713	B1 8.1 Mb (India)
+Fishing_cat	NC_062562.1	138128262	138134875	A2 6.6 kb (India)
+Fishing_cat	NC_062566.1	88241404	88243247	B3 1.8 kb (India)
+Fishing_cat	NC_062572.1	48486661	48494407	D3 5.0+2.3 kb (India)

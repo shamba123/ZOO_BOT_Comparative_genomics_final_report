@@ -1,0 +1,11 @@
+class	SVs
+kept (PASS, >=50 bp, non-BND, on chromosomes)	181879
+carried by FCat_HiFi	155420
+carried by WBFC01	152563
+carried by WBFC02	153474
+India-shared (011)	14382
+Thai-only (100)	19737
+skipped <50 bp	27886
+skipped BND	10947
+skipped FILTER not PASS	39
+skipped not on a chromosome	640

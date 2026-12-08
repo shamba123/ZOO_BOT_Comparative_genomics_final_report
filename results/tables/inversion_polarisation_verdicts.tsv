@@ -1,0 +1,10 @@
+candidate	left	inner_start	inner_end	right	verdict
+NC_062562.1_138128262_6613bp	+(NC_057348.1)	+	+	+(NC_057348.1)	Anna = leopard cat -> Indian arrangement DERIVED
+NC_062564.1_154036653_8143060bp	+(NC_057344.1)	+	+	+(NC_057344.1)	Anna = leopard cat -> Indian arrangement DERIVED
+NC_062564.1_38056546_116902bp	-(NC_057344.1)	-	+	+(NC_057344.1)	unclear - check segments_best_hits.tsv
+NC_062566.1_88241404_1843bp	+(NC_057355.1)	+	+	+(NC_057355.1)	Anna = leopard cat -> Indian arrangement DERIVED
+NC_062567.1_51093169_14264bp	+(NC_057358.1)	+	+	+(NC_057358.1)	Anna = leopard cat -> Indian arrangement DERIVED
+NC_062567.1_51097850_1028680bp	+(NC_057358.1)	+	+	+(NC_057358.1)	Anna = leopard cat -> Indian arrangement DERIVED
+NC_062572.1_48486661_5041bp	+(NC_057356.1)	+	+	+(NC_057356.1)	Anna = leopard cat -> Indian arrangement DERIVED
+NC_062572.1_48492074_2333bp	+(NC_057356.1)	+	+	+(NC_057356.1)	Anna = leopard cat -> Indian arrangement DERIVED
+NC_062577.1_46721020_240bp	+(NC_057360.1)			+(NC_057360.1)	unclear - check segments_best_hits.tsv

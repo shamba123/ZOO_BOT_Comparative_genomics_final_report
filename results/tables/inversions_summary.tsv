@@ -1,0 +1,8 @@
+inversion	anna_coordinates	leopard_cat_coordinates	size	Thai	WBFC01	WBFC02	derived_in	status
+B3	NC_062566.1:88,241,404-88,243,247	NC_057355.1:93,174,279-93,176,099	1.8 kb	0/0	0/1	1/1	India	confirmed on both references
+D3a	NC_062572.1:48,486,661-48,491,702	NC_057356.1:47,166,093-47,171,119	5.0 kb	0/0	0/1	0/1	India	confirmed on both references
+D3b	NC_062572.1:48,492,074-48,494,407	NC_057356.1:47,171,493-47,173,839	2.3 kb	0/0	0/1	0/1	India	confirmed on both references
+A2	NC_062562.1:138,128,262-138,134,875	NC_057348.1:137,109,893-137,116,500	6.6 kb	0/0	0/1	1/1	India	confirmed on both references
+B1	NC_062564.1:154,036,653-162,179,713	NC_057344.1:~154.11-162.22 Mb	8.1 Mb	ancestral	inverted	inverted	India	strong candidate (linking reads; partial on leopard cat)
+D1	NC_062570.1:105,233,301-111,162,666	NC_057346.1:105,626,816-111,648,967	5.9-6.0 Mb	inverted (as Anna)	ancestral	ancestral	Anna/Thai lineage	inversion confirmed between assemblies; wild-cat carriers from 3 linking reads per Indian cat
+B4	NC_062567.1:51.09-52.13 Mb	-	~1 Mb	-	+	+	India?	unresolved: ~2x depth, likely inverted duplication

@@ -1,0 +1,4 @@
+sample	origin	platform	source	reads	total_bases	approx_depth	mean_len	median_len	read_N50	max_len	Q20_pct	Q30_pct	mean_Q
+FCat_HiFi	Thailand	PacBio HiFi	FASTQ	1730241	24113639186	10.0	13936.6	13828	14231	39651	98	95	25.47
+WBFC01	India	ONT R10.4.1	BAM (all batches)	4045040	21741246280	9.0	5374.8	3515	8502	176929	83	68	16.46
+WBFC02	India	ONT R10.4.1	BAM (all batches)	5129646	25655055600	10.6	5001.3	3230	8125	550078	81	65	15.90
