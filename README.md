@@ -71,9 +71,9 @@ mosdepth -t 4 --no-per-base --mapq 20 --quantize 0:5:25: WBFC01 WBFC01_NRun.rg.b
 
 The X chromosome (NC_062579.1) was excluded from comparative statistics because two of the three cats are male and cannot be heterozygous on X.
 
-## 4. Variant callings — [`04_small_variants/`](04_small_variants)
+## 4. Variant callings — 
 
-**DeepVariant was preferred over GATK.** For this project GATK HaplotypeCaller was tried first. However, as its error model was built for Illumina reads, where mismatches dominate and indels are rare. For ONT samples, most of the indels are homopolymers, where errors are the opposite, and on WBFC02 HaplotypeCaller crashed repeatedly at a site with more than 49 candidate alleles (NC_062566.1, ~132 Mb). DeepVariant has models trained for each platform (`ONT_R104`, `PACBIO`), and its genotype qualities are better calibrated on long reads.
+**DeepVariant was used here over GATK.** For this project GATK HaplotypeCaller was tried first. However, as its error model was built for Illumina reads, where mismatches dominate and indels are rare. For ONT samples, most of the indels are homopolymers, where errors are the opposite, and on WBFC02 HaplotypeCaller crashed repeatedly at a site with more than 49 candidate alleles (NC_062566.1, ~132 Mb). DeepVariant has models trained for each platform (`ONT_R104`, `PACBIO`), and its genotype qualities are better calibrated on long reads.
 
 **Why GLnexus.** At ~10× many heterozygous sites are seen from only one allele. GLnexus joint-genotypes the three gVCFs, using all animals at a site to settle uncertain genotypes.
 
