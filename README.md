@@ -73,7 +73,7 @@ The X chromosome (NC_062579.1) was excluded from comparative statistics because 
 
 ## 4. Variant callings — [`04_small_variants/`](04_small_variants)
 
-**Why DeepVariant rather than GATK.** GATK HaplotypeCaller was tried first. Its error model was built for Illumina reads, where mismatches dominate and indels are rare. ONT errors are the opposite, mostly indels in homopolymers, and on WBFC02 HaplotypeCaller crashed repeatedly at a site with more than 49 candidate alleles (NC_062566.1, ~132 Mb). DeepVariant has models trained for each platform (`ONT_R104`, `PACBIO`), and its genotype qualities are better calibrated on long reads.
+**DeepVariant was preferred over GATK.** For this project GATK HaplotypeCaller was tried first. However, as its error model was built for Illumina reads, where mismatches dominate and indels are rare. For ONT samples, most of the indels are homopolymers, where errors are the opposite, and on WBFC02 HaplotypeCaller crashed repeatedly at a site with more than 49 candidate alleles (NC_062566.1, ~132 Mb). DeepVariant has models trained for each platform (`ONT_R104`, `PACBIO`), and its genotype qualities are better calibrated on long reads.
 
 **Why GLnexus.** At ~10× many heterozygous sites are seen from only one allele. GLnexus joint-genotypes the three gVCFs, using all animals at a site to settle uncertain genotypes.
 
@@ -227,16 +227,15 @@ The confirmed inversions range from 1.8 kb to 8.1 Mb. Nothing between ~10 kb and
 
 ## Synteny between the reference genomes
 
-The three assemblies are highly collinear: ~98% of Anna is syntenic with the leopard cat and ~96% with the house cat. There are **no large translocations between chromosomes** (Table 5), consistent with the conserved felid karyotype.
+The three assemblies are highly collinear: ~98% of Anna is syntenic with the leopard cat There are **no large translocations between chromosomes** (Table 5), consistent with the conserved felid karyotype.
 
 **Table 5.** SyRI summary ([`synteny_summary.tsv`](results/tables/synteny_summary.tsv), [`synteny_large_events.tsv`](results/tables/synteny_large_events.tsv)).
 
 | Comparison | Syntenic | Inversions | Inverted + moved | Translocations | Duplications |
 |---|---|---|---|---|---|
 | Leopard cat vs Anna | 2,326 Mb, 176 blocks | 132 (9.4 Mb) | 18 (11.8 Mb) | 22 (0.8 Mb) | 79 + 79 |
-| Anna vs house cat | 2,284 Mb, 402 blocks | 203 (8.5 Mb) | 132 (8.7 Mb) | 119 (5.8 Mb) | 1,765 + 661 |
 
-The house cat comparison shows more small events, as expected for the more distant *Felis* lineage and for a T2T assembly that resolves repeats the other two leave as gaps. Three large events stand out:
+Three large events stand out:
 
 - **D1:** a clean internal inversion with syntenic DNA on both sides, the same block in both comparisons.
 - **The D4 chromosome end (~6.7 Mb):** reversed in Anna relative to both outgroups. The junction in Anna carries telomere-like sequence matching the very start of a house cat chromosome. This is a red flag for a scaffolding error in Anna's assembly rather than biology.
@@ -256,7 +255,7 @@ B1 shows no rearrangement between any of the three assemblies, so it is not a re
 - **The leopard cat control uses the same reads.** It rules out reference artefacts, not sequencing artefacts.
 - **Chromosome-end differences between assemblies** (D4, E2) may be scaffolding errors and need read evidence before being called biological.
 
-## Next steps
+## Future directions:
 
 1. Read checks across Anna's D4 and E2 junctions in all three wild cats (are they assembly errors?).
 2. Linking reads for B1 and D1 on the leopard cat reference, to bring them to the level of the small inversions.
@@ -306,3 +305,10 @@ Large data (FASTQ, BAM, VCF, SyRI outputs) live on HiPerGator and are not part o
 11. Okonechnikov K, Conesa A, García-Alcalde F. 2016. Qualimap 2: advanced multi-sample quality control for high-throughput sequencing data. *Bioinformatics* 32:292–294.
 12. Pedersen BS, Quinlan AR. 2018. Mosdepth: quick coverage calculation for genomes and exomes. *Bioinformatics* 34:867–868.
 13. Poplin R, et al. 2018. A universal SNP and small-indel variant caller using deep neural networks. *Nature Biotechnology* 36:983–987.
+14. Benson G. 1999. Tandem repeats finder: a program to analyze DNA sequences. Nucleic Acids Research 27:573–580.
+Bredemeyer KR, et al. 2021. Ultracontinuous single haplotype genome assemblies for the domestic cat (Felis catus) and Asian leopard cat (Prionailurus bengalensis). Journal of Heredity 112:165–173.
+15. Danecek P, et al. 2021. Twelve years of SAMtools and BCFtools. GigaScience 10:giab008.
+16. De Coster W, et al. 2018. NanoPack: visualizing and processing long-read sequencing data. Bioinformatics 34:2666–2669.
+17. Goel M, Sun H, Jiao W-B, Schneeberger K. 2019. SyRI: finding genomic rearrangements and local sequence differences from whole-genome assemblies. Genome Biology 20:277.
+18. Goel M, Schneeberger K. 2022. plotsr: visualizing structural similarities and rearrangements between multiple genomes. Bioinformatics 38:2922–2926.
+19. Gordon SP, et al. 2020. Gradual polyploid genome evolution revealed by pan-genomic analysis of Brachypodium hybridum and its diploid progenitors. Nature Communications 11:3670.
